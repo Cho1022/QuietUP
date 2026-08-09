@@ -56,22 +56,16 @@ public class MainActivity extends AppCompatActivity {
 
         bottomNav = findViewById(R.id.bottomNav);
 
-        // 첫 화면: 홈 탭
+        // 첫 화면: 기존 소음 알림 탭
         if (savedInstanceState == null) {
-            replaceRootFragment(new HomeFragment());
-            bottomNav.setSelectedItemId(R.id.nav_home);
+            replaceRootFragment(new AlertFragment());
+            bottomNav.setSelectedItemId(R.id.nav_alert);
         }
 
         bottomNav.setOnItemSelectedListener(item -> {
             int id = item.getItemId();
 
-            if (id == R.id.nav_home) {
-                replaceRootFragment(new HomeFragment());
-                return true;
-            } else if (id == R.id.nav_board) {
-                replaceRootFragment(new BoardFragment());
-                return true;
-            } else if (id == R.id.nav_alert) {
+            if (id == R.id.nav_alert) {
                 replaceRootFragment(new AlertFragment());
                 return true;
             } else if (id == R.id.nav_chat) {
@@ -83,7 +77,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     /**
-     * 🔹 하단 탭(Home / Board / Alert / Chat) 전환용
+     * 🔹 하단 탭(Alert / Chat) 전환용
      *    → 백스택에 안 쌓음
      */
     public void replaceRootFragment(Fragment fragment) {
@@ -93,10 +87,7 @@ public class MainActivity extends AppCompatActivity {
     }
 
     /**
-     * 🔹 게시글 목록 → 읽기, 읽기 → 수정 이런 “상세 화면으로 이동”용
-     *    → 백스택에 쌓아서 뒤로가기 가능
-     *
-     *    예) ((MainActivity)getActivity()).replaceFragment(new PostReadFragment());
+     * 🔹 하위 화면으로 이동할 때 백스택에 쌓아서 뒤로가기 가능
      */
     public void replaceFragment(Fragment fragment) {
         getSupportFragmentManager().beginTransaction()
